@@ -34,6 +34,47 @@ Platform pembelajaran pemrograman bergaya **2D 16-bit cozy fantasy pixel-art** d
 
 ---
 
+## Bukti Foto: Quiz & Ujian (Exam & Quiz IDE)
+
+> *Catatan: Ilustrasi preview antarmuka di bawah menampilkan tampilan fitur Exam & Quiz IDE yang diimplementasikan di `src/main/java/com/javalogic/views/QuizPanel.java` dan `web/src/components/QuizIde.jsx`.*
+
+<p align="center">
+  <img src="docs/screenshots/exam_quiz_ide.jpg" alt="JavaLogic Studio Exam & Quiz IDE" width="820" />
+  <br />
+  <em><strong>Exam & Quiz IDE</strong> — Countdown Timer, Navigator Soal (1–12), Snippet Kode Java, Pilihan A–D, Penilaian Otomatis, Pembahasan & Bonus XP</em>
+</p>
+
+### Rincian Soal Quiz & Ujian
+
+#### 1. Desktop Java 21 — `QuizPanel.java` & `QuizRepository.java` (12 Soal)
+| Tingkat Kesulitan | Jumlah Soal | Cakupan Materi |
+| --- | :---: | --- |
+| **Easy** | 4 | Tipe data `boolean`, operator modulo `%`, perulangan `do-while`, zero-based indexing Array |
+| **Medium** | 4 | Perbandingan String `.equals()`, Encapsulation, Stack (LIFO), logika boolean `&&` / `!` |
+| **Hard** | 4 | Kompleksitas waktu Binary Search `O(log n)`, syarat array terurut, inheritance & interface Java, optimasi Bubble Sort `O(n)` |
+
+#### 2. Web Platform (`web/`) — `QuizIde.jsx` & `quizzes.js` (6 Soal Multi-Bahasa)
+| Track | Difficulty | Topik Ujian |
+| --- | :---: | --- |
+| **Java** | Easy | Operator modulo (`10 % 3`) |
+| **Web (CSS)** | Easy | Properti Flexbox (`display: flex`) |
+| **Web (JavaScript)** | Medium | Array `.filter()` & `.length` |
+| **Python** | Easy | Format string modern (`f-string`) |
+| **PHP & Laravel** | Medium | Lokasi file route web (`routes/web.php`) |
+| **Java** | Hard | Kompleksitas waktu Binary Search (`O(log n)`) |
+
+### Bukti Pengujian Otomatis
+```text
+[PASS] AlgorithmsTest: 19 assertions passed.
+[PASS] ServicesAndValidationTest: 19 assertions passed.
+[PASS] SampleProgramsTest: 21 assertions passed.
+[PASS] GameSystemTest: 14 assertions passed.
+
+ALL TESTS PASSED! Total assertions: 73
+```
+
+---
+
 ## Daftar Fitur
 
 | Platform | Fitur Utama |
