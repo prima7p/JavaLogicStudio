@@ -2,45 +2,56 @@ package com.javalogic.config;
 
 import java.awt.Color;
 import java.awt.Font;
-import java.io.IOException;
-import java.io.InputStream;
-import java.util.Properties;
 
 /**
- * Palet warna dan tipografi modern untuk JavaLogic Studio.
- * Memuat nilai dari /styles/theme.properties dengan fallback default.
+ * Original visual design system for JavaLogic Studio:
+ * Cozy 16-bit fantasy pixel-art adventure palette.
  */
 public final class Theme {
-    private static final Properties PROPS = loadProperties();
+    // Core cozy fantasy dark-indigo surfaces
+    public static final Color BACKGROUND = new Color(14, 20, 36);        // #0E1424
+    public static final Color SIDEBAR_BG = new Color(18, 25, 45);        // #12192D
+    public static final Color SURFACE = new Color(25, 35, 62);           // #19233E
+    public static final Color SURFACE_ALT = new Color(33, 46, 80);       // #212E50
+    public static final Color SURFACE_HOVER = new Color(41, 57, 98);     // #293962
+    public static final Color BORDER = new Color(54, 72, 118);           // #364876
+    public static final Color BORDER_LIGHT = new Color(82, 108, 170);    // #526CAA
 
-    public static final Color PRIMARY = color("color.primary", "#2563EB");
-    public static final Color PRIMARY_HOVER = color("color.primary.hover", "#1D4ED8");
-    public static final Color SECONDARY = color("color.secondary", "#1E293B");
-    public static final Color SECONDARY_LIGHT = color("color.secondary.light", "#334155");
-    public static final Color BACKGROUND = color("color.background", "#F8FAFC");
-    public static final Color SURFACE = color("color.surface", "#FFFFFF");
-    public static final Color BORDER = color("color.border", "#E2E8F0");
-    public static final Color ACCENT = color("color.accent", "#38BDF8");
-    public static final Color TEXT = color("color.text", "#0F172A");
-    public static final Color TEXT_MUTED = color("color.text.muted", "#64748B");
-    public static final Color SUCCESS = color("color.success", "#16A34A");
-    public static final Color WARNING = color("color.warning", "#D97706");
-    public static final Color DANGER = color("color.danger", "#DC2626");
+    // Brand & RPG accents
+    public static final Color PRIMARY = new Color(59, 130, 246);         // #3B82F6
+    public static final Color PRIMARY_HOVER = new Color(96, 165, 250);   // #60A5FA
+    public static final Color SECONDARY = new Color(18, 25, 45);         // #12192D
+    public static final Color SECONDARY_LIGHT = new Color(41, 57, 98);   // #293962
+    public static final Color ACCENT = new Color(56, 189, 248);          // #38BDF8
+    public static final Color GOLD = new Color(245, 196, 81);            // #F5C451
+    public static final Color GOLD_DARK = new Color(196, 142, 32);       // #C48E20
+    public static final Color SUCCESS = new Color(52, 211, 153);         // #34D399
+    public static final Color SUCCESS_DARK = new Color(16, 145, 100);    // #109164
+    public static final Color WARNING = new Color(251, 191, 36);         // #FBBF24
+    public static final Color DANGER = new Color(251, 113, 133);         // #FB7185
+    public static final Color PURPLE = new Color(167, 139, 250);         // #A78BFA
 
-    // Warna editor / syntax highlighting
-    public static final Color CODE_BG = new Color(15, 23, 42);        // #0F172A
-    public static final Color CODE_FG = new Color(226, 232, 240);     // #E2E8F0
-    public static final Color CODE_KEYWORD = new Color(96, 165, 250); // #60A5FA
-    public static final Color CODE_TYPE = new Color(56, 189, 248);    // #38BDF8
-    public static final Color CODE_STRING = new Color(74, 222, 128);  // #4ADE80
-    public static final Color CODE_COMMENT = new Color(148, 163, 184);// #94A3B8
-    public static final Color CODE_NUMBER = new Color(251, 191, 36);  // #FBBF24
+    // Typography colors
+    public static final Color TEXT = new Color(241, 245, 249);           // #F1F5F9
+    public static final Color TEXT_MUTED = new Color(148, 163, 184);     // #94A3B8
+    public static final Color TEXT_DIM = new Color(100, 116, 139);       // #64748B
 
-    // Font family
+    // Code editor syntax highlighting
+    public static final Color CODE_BG = new Color(11, 16, 30);           // #0B101E
+    public static final Color CODE_GUTTER = new Color(17, 24, 43);       // #11182B
+    public static final Color CODE_FG = new Color(226, 232, 240);        // #E2E8F0
+    public static final Color CODE_KEYWORD = new Color(125, 211, 252);   // #7DD3FC
+    public static final Color CODE_TYPE = new Color(245, 196, 81);       // #F5C451
+    public static final Color CODE_STRING = new Color(110, 231, 183);    // #6EE7B7
+    public static final Color CODE_COMMENT = new Color(100, 116, 139);   // #64748B
+    public static final Color CODE_NUMBER = new Color(253, 186, 116);    // #FDBA74
+
+    // Fonts
     private static final String UI_FONT_NAME = resolveUiFont();
     private static final String MONO_FONT_NAME = resolveMonoFont();
 
-    public static final Font FONT_TITLE = new Font(UI_FONT_NAME, Font.BOLD, 24);
+    public static final Font FONT_HERO = new Font(UI_FONT_NAME, Font.BOLD, 28);
+    public static final Font FONT_TITLE = new Font(UI_FONT_NAME, Font.BOLD, 22);
     public static final Font FONT_SUBTITLE = new Font(UI_FONT_NAME, Font.BOLD, 16);
     public static final Font FONT_SECTION = new Font(UI_FONT_NAME, Font.BOLD, 14);
     public static final Font FONT_BODY = new Font(UI_FONT_NAME, Font.PLAIN, 13);
@@ -51,23 +62,6 @@ public final class Theme {
     public static final Font FONT_CODE_SMALL = new Font(MONO_FONT_NAME, Font.PLAIN, 12);
 
     private Theme() {
-    }
-
-    private static Properties loadProperties() {
-        Properties props = new Properties();
-        try (InputStream is = Theme.class.getResourceAsStream("/styles/theme.properties")) {
-            if (is != null) {
-                props.load(is);
-            }
-        } catch (IOException ignored) {
-            // Gunakan warna fallback default
-        }
-        return props;
-    }
-
-    private static Color color(String key, String fallbackHex) {
-        String hex = PROPS.getProperty(key, fallbackHex).trim();
-        return Color.decode(hex);
     }
 
     private static String resolveUiFont() {

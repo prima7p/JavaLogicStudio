@@ -6,6 +6,10 @@ target/
 *.ear
 *.log
 
+# Node / Vite web output
+web/node_modules/
+web/dist/
+
 # IDE / OS files
 .idea/
 *.iml

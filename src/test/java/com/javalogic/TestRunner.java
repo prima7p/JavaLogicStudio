@@ -20,6 +20,10 @@ public class TestRunner {
         System.out.println("[PASS] SampleProgramsTest: " + samples + " assertions passed.");
         totalPassed += samples;
 
+        int game = GameSystemTest.runAll();
+        System.out.println("[PASS] GameSystemTest: " + game + " assertions passed.");
+        totalPassed += game;
+
         System.out.println("\nALL TESTS PASSED! Total assertions: " + totalPassed);
     }
 }
